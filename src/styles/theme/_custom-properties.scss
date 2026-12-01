@@ -1,0 +1,22 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+// CSS custom properties generated from the SCSS tokens
+:root {
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+
+  --grid-columns: #{grid('base', 'columns')};
+  --grid-gutter: #{grid('base', 'gutter')};
+  --grid-margin: #{grid('base', 'margin')};
+  --content-max-width: #{$content-max-width};
+
+  @each $bp in ('md', 'lg') {
+    @include mq($bp) {
+      --grid-columns: #{grid($bp, 'columns')};
+      --grid-gutter: #{grid($bp, 'gutter')};
+      --grid-margin: #{grid($bp, 'margin')};
+    }
+  }
+}

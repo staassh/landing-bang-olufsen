@@ -1,0 +1,4 @@
+// BEM + SMACSS. Cascade order: theme -> base -> layout -> modules -> state
+// (abstracts generate no CSS and are @use'd inside every partial that needs them).
+@use 'theme';
+@use 'base';

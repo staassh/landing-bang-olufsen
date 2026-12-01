@@ -1,0 +1,40 @@
+@use '../abstracts' as *;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  font-family: $font-main;
+  font-weight: $font-weight-regular;
+  color: c('ink');
+  background-color: c('white');
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+address {
+  font-style: normal;
+}
+
+// Visible focus for every interactive element (not in the mockup — accent colour of the design)
+:focus-visible {
+  outline: 2px solid c('accent');
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms;
+  }
+}

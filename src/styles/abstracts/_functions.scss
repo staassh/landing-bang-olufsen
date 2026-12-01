@@ -1,0 +1,22 @@
+@use 'sass:map';
+@use 'sass:math';
+@use 'tokens' as *;
+
+// px -> rem (16px root)
+@function rem($px, $base: 16) {
+  @return math.div($px, $base) * 1rem;
+}
+
+// Colour token as a CSS custom property (generated in theme/): c('ink') -> var(--color-ink)
+@function c($name) {
+  @if not map.has-key($colors, $name) {
+    @error 'Unknown colour: #{$name}';
+  }
+
+  @return var(--color-#{$name});
+}
+
+// Grid parameter for a breakpoint ('base' | 'md' | 'lg')
+@function grid($bp, $key) {
+  @return map.get($grid, $bp, $key);
+}

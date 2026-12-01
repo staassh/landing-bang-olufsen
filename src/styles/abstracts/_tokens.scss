@@ -1,0 +1,123 @@
+// Design tokens taken from the Figma mockup "v2 B&O" (frames 320 / 744 / 1260, Grid, Info,
+// Buttons & inputs). Values are px from the mockup; rem() converts them where it matters for a11y.
+
+// Colours
+$colors: (
+  'ink': #1b2129,
+  'ink-pressed': #010810,
+  'black': #000,
+  'white': #fff,
+  'accent': #f98921,
+  'surface': #f9f9f9,
+  'cream': #fcfaef,
+  'text': #191919,
+  'muted': #9393a3,
+  'placeholder': #7e7e83,
+  'border': #dbdbdb,
+  'error': #d93025,
+);
+
+// Typography
+$font-main: 'Manrope', system-ui, sans-serif;
+$font-phone: 'Inter', system-ui, sans-serif;
+$font-weight-regular: 400;
+$font-weight-bold: 700;
+$letter-spacing-text: 0.15px;
+$letter-spacing-caps: 2px;
+
+// Text styles per breakpoint: [font-size, line-height] (line-height in px, as in Figma)
+$text-styles: (
+  'hero': (
+    'base': (
+      36,
+      36,
+    ),
+    'md': (
+      48,
+      48,
+    ),
+    'lg': (
+      56,
+      56,
+    ),
+  ),
+  'h2': (
+    'base': (
+      32,
+      32,
+    ),
+    'md': (
+      40,
+      40,
+    ),
+    'lg': (
+      48,
+      48,
+    ),
+  ),
+  'h3': (
+    'base': (
+      18,
+      25,
+    ),
+    'md': (
+      24,
+      33,
+    ),
+  ),
+);
+
+// Breakpoints = widths of the mockup frames (mobile first)
+$breakpoints: (
+  'md': 744px,
+  'lg': 1260px,
+);
+
+// Modular grid (Grid / Info frames). The Info frame of 744 says “gutter 64px”, but the grid
+// itself and the layout use 24px (6 × 80 + 5 × 24 = 600), so 24px is used.
+$grid: (
+  'base': (
+    'columns': 2,
+    'gutter': 20px,
+    'margin': 20px,
+  ),
+  'md': (
+    'columns': 6,
+    'gutter': 24px,
+    'margin': 72px,
+  ),
+  'lg': (
+    'columns': 12,
+    'gutter': 24px,
+    'margin': 120px,
+  ),
+);
+$content-max-width: 1020px;
+
+// Vertical rhythm of sections (measured between blocks in the mockup)
+$space: (
+  'section': (
+    'base': 64px,
+    'md': 120px,
+  ),
+  'title': (
+    'base': 48px,
+    'md': 56px,
+  ),
+);
+
+// Components
+$header-height: (
+  'base': 72px,
+  'md': 96px,
+);
+$hero-height: (
+  'base': 568px,
+  'md': 993px,
+  'lg': 720px,
+);
+$radius-image: 4px;
+$radius-control: 8px;
+$button-height: 56px;
+$field-height: 48px;
+$transition: 0.2s ease;

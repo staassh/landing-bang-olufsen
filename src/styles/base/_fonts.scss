@@ -1,0 +1,17 @@
+// Fonts from the mockup, self-hosted WOFF2 subsets (latin), font-display: swap
+@font-face {
+  font-family: Manrope;
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/assets/fonts/manrope-latin-wght.woff2') format('woff2');
+}
+
+// Inter is used only for the phone number in the header (Header Hovers frame)
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/assets/fonts/inter-700-digits.woff2') format('woff2');
+}

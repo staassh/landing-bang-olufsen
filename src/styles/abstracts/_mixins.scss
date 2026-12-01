@@ -1,0 +1,71 @@
+@use 'sass:list';
+@use 'sass:map';
+@use 'tokens' as *;
+@use 'functions' as *;
+
+// Mobile-first media query: @include mq(md) { ... }
+@mixin mq($bp) {
+  @if not map.has-key($breakpoints, $bp) {
+    @error 'Unknown breakpoint: #{$bp}';
+  }
+
+  @media (min-width: map.get($breakpoints, $bp)) {
+    @content;
+  }
+}
+
+// Responsive text style from $text-styles
+@mixin text-style($name) {
+  $style: map.get($text-styles, $name);
+
+  @each $bp, $values in $style {
+    @if $bp == 'base' {
+      font-size: rem(list.nth($values, 1));
+      line-height: list.nth($values, 2) * 1px;
+    } @else {
+      @include mq($bp) {
+        font-size: rem(list.nth($values, 1));
+        line-height: list.nth($values, 2) * 1px;
+      }
+    }
+  }
+}
+
+// Responsive value from a token map like ('base': 64px, 'md': 120px)
+@mixin responsive($property, $values) {
+  @each $bp, $value in $values {
+    @if $bp == 'base' {
+      #{$property}: $value;
+    } @else {
+      @include mq($bp) {
+        #{$property}: $value;
+      }
+    }
+  }
+}
+
+// Body text: Manrope 16/22, letter-spacing 0.15px
+@mixin text-body {
+  font-size: rem(16);
+  line-height: 22px;
+  letter-spacing: $letter-spacing-text;
+}
+
+// Small text: Manrope 14, letter-spacing 0.15px
+@mixin text-small {
+  font-size: rem(14);
+  letter-spacing: $letter-spacing-text;
+}
+
+// Hide visually, keep for screen readers
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
