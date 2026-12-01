@@ -155,7 +155,19 @@ src/styles/
 ## Якість
 
 - Stylelint — 0 помилок, `prettier --check` — без зауважень.
-- Скриншоти W3C Validator і PageSpeed Insights (Mobile і Desktop) опублікованої сторінки — у `docs/screenshots/` (додаються після публікації на GitHub Pages).
+- [W3C Nu HTML Checker](https://validator.w3.org/nu/?doc=https%3A%2F%2Fstaassh.github.io%2Flanding-bang-olufsen%2F) — «No errors or warnings to show». Pug працює в режимі `doctype: 'html'` (задано у `vite.config.js`), тому порожні елементи виводяться без `/>`, а булеві атрибути без значення.
+- PageSpeed Insights:
+
+| Режим   | Performance | Accessibility | Best Practices | SEO |
+| ------- | ----------- | ------------- | -------------- | --- |
+| Mobile  | 100         | 96            | 100            | 100 |
+| Desktop | 100         | 96            | 100            | 100 |
+
+Accessibility 96 — через контраст кольорів, узятих точно з макета: білий текст на `#F98921` у кнопках і сірий `#9393A3` у допоміжному тексті. Кольори не змінено, щоб не відходити від дизайну.
+
+![W3C Validator](docs/screenshots/w3c.png)
+![PageSpeed Insights — Mobile](docs/screenshots/pagespeed-mobile.png)
+![PageSpeed Insights — Desktop](docs/screenshots/pagespeed-desktop.png)
 
 ## Публікація
 
