@@ -48,7 +48,7 @@ scripts/                     # optimize-images.js + images.config.js (ширин
 header (l-header)            logo · phone (__number, __icon) · burger
 menu (#menu, :target)        logo · menu__close · nav (__list, __item, __link) · menu__link
 hero                         __image (picture) · __content · __title (h1)
-recommended (l-section)      section-title · l-grid · product-card × 3 (мікс recommended__item)
+recommended (l-section)      section-title · ul.l-grid > li.recommended__item > product-card × 3
 categories (l-section)       section-title · category × 3 (мікс categories__item) · button
   category                   __media (l-grid) · __item · __image · __title
 timeless (l-section)         __image · __body · section-title · __text
@@ -57,7 +57,7 @@ contacts (l-footer)          section-title · contact-form (field × 3, button) 
 
 Однакові за виглядом елементи — один блок: логотип у шапці й меню — блок `logo`; усі заголовки секцій — `section-title`; обидві кнопки — `button`; три поля форми — `field` (модифікатор `field__control--textarea`); іконки — блок `icon` (`icon--phone`, `icon--burger`, `icon--close`).
 
-Блоки не задають собі зовнішніх відступів і положення — це робить батьківський блок через мікс: `product-card recommended__item`, `category categories__item`, `button categories__button`, `button contact-form__submit`, `section-title contacts__title`. Відстані між секціями — через layout-клас `l-section` / `l-footer`.
+Блоки не задають собі зовнішніх відступів і положення — це робить батьківський блок: через мікс (`category categories__item`, `button categories__button`, `button contact-form__submit`, `section-title contacts__title`) або через свій елемент-обгортку (картки — `li.recommended__item` у списку). Відстані між секціями — через layout-клас `l-section` / `l-footer`.
 
 ## Архітектура стилів (BEM + SMACSS)
 
