@@ -1,0 +1,18 @@
+//- Menu overlay: visible while it is the :target (#menu). Any link inside changes the target
+//- (#recommended, #close-menu…), so the menu closes by itself — no JavaScript.
+#menu.menu
+  .l-container.menu__inner
+    .menu__top
+      a.logo.menu__logo(href="#top" aria-label="Bang & Olufsen — to the top of the page")
+        +logo
+      a.menu__close(href="#close-menu")
+        span.visually-hidden Close menu
+        +icon("close").menu__close-icon
+    nav.nav.menu__nav(aria-label="Main")
+      ul.nav__list
+        each item in navItems
+          li.nav__item
+            a.nav__link(href=item.href)= item.label
+    .menu__contacts
+      a.menu__link(href=`tel:${site.phoneHref}`)= site.phone
+      a.menu__link(href=`tel:${site.phoneHref}`) Call to order

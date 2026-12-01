@@ -1,0 +1,6 @@
+// Menu open (global state, no JavaScript): the overlay is visible while it is the URL :target.
+// The burger links to #menu; the close button and every menu link point elsewhere, which closes it.
+.menu:target {
+  visibility: visible;
+  opacity: 1;
+}

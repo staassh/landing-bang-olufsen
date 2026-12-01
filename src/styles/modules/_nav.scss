@@ -1,0 +1,27 @@
+@use '../abstracts' as *;
+
+// Main navigation inside the menu; hover = 1px underline (Menu 1260 frame)
+.nav {
+  &__list {
+    display: grid;
+    gap: 32px;
+    justify-items: start;
+  }
+
+  &__item {
+    display: flex;
+  }
+
+  &__link {
+    display: inline-block;
+    font-size: rem(22);
+    font-weight: $font-weight-bold;
+    line-height: 22px;
+    text-decoration: none;
+    text-underline-offset: 6px;
+
+    &:hover {
+      text-decoration: underline 1px;
+    }
+  }
+}

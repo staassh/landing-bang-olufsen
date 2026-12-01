@@ -1,0 +1,12 @@
+header#top.l-header.header
+  .l-container.header__inner
+    a.logo.header__logo(href="#top" aria-label="Bang & Olufsen — to the top of the page")
+      +logo
+    .header__actions
+      a.phone.header__phone(href=`tel:${site.phoneHref}` aria-label=`Call ${site.phone}`)
+        span.phone__number(aria-hidden="true")= site.phoneShort
+        +icon("phone").phone__icon
+      //- Opens the menu without JavaScript: #menu becomes :target
+      a.burger.header__burger(href="#menu" aria-controls="menu")
+        span.visually-hidden Open menu
+        +icon("burger").burger__icon

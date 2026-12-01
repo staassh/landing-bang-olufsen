@@ -1,0 +1,22 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+.header {
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    @include responsive(height, $header-height);
+  }
+
+  &__actions {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+
+    @include mq(md) {
+      gap: 32px;
+    }
+  }
+}

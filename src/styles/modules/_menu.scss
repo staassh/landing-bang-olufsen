@@ -1,0 +1,60 @@
+@use '../abstracts' as *;
+
+// Menu overlay (frames Menu 320 / 744 / 1260). Open state (:target): state/_menu-open.scss
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow-y: auto;
+  visibility: hidden;
+  background-color: c('surface');
+  opacity: 0;
+  transition:
+    opacity $transition,
+    visibility $transition;
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    @include responsive(height, $header-height);
+  }
+
+  &__close {
+    display: flex;
+    color: c('ink');
+    cursor: pointer;
+  }
+
+  &__nav {
+    margin-top: 32px;
+
+    @include mq(md) {
+      margin-top: 56px;
+    }
+  }
+
+  &__contacts {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+    margin-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  &__link {
+    display: inline-block;
+    font-size: rem(16);
+    font-weight: $font-weight-bold;
+    line-height: 22px;
+    letter-spacing: $letter-spacing-caps;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-underline-offset: 6px;
+
+    &:hover {
+      text-decoration: underline 1px;
+    }
+  }
+}

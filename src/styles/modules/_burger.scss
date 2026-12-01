@@ -1,0 +1,16 @@
+@use '../abstracts' as *;
+
+// Burger link (opens #menu). Hover = Icon-Burger-menu-hover: bars 13 / 18 / 9px
+.burger {
+  display: flex;
+  color: c('ink');
+  cursor: pointer;
+
+  &:hover .icon__bar--top {
+    transform: scaleX(calc(13 / 18));
+  }
+
+  &:hover .icon__bar--bottom {
+    transform: scaleX(calc(9 / 18));
+  }
+}

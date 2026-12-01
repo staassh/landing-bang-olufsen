@@ -1,0 +1,33 @@
+@use '../abstracts' as *;
+
+// Phone link in the header: the number appears on hover (Header Hovers frame)
+.phone {
+  position: relative;
+  display: flex;
+  color: c('ink');
+  text-decoration: none;
+
+  &__number {
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 10px);
+    font-family: $font-phone;
+    font-size: rem(12);
+    font-weight: $font-weight-bold;
+    line-height: 12px;
+    letter-spacing: $letter-spacing-caps;
+    white-space: nowrap;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-50%);
+    transition:
+      opacity $transition,
+      visibility $transition;
+  }
+
+  &:hover &__number,
+  &:focus-visible &__number {
+    visibility: visible;
+    opacity: 1;
+  }
+}
