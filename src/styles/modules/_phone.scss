@@ -7,8 +7,11 @@
   color: c('ink');
   text-decoration: none;
 
+  // The hover state exists only in the Header Hovers frame (1260): hidden on mobile,
+  // where the number would cover the logo
   &__number {
     position: absolute;
+    display: none;
     top: 50%;
     right: calc(100% + 10px);
     font-family: $font-phone;
@@ -23,6 +26,10 @@
     transition:
       opacity $transition,
       visibility $transition;
+
+    @include mq(md) {
+      display: block;
+    }
   }
 
   &:hover &__number,
