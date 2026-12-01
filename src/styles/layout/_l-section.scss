@@ -1,0 +1,17 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+// Page section: top spacing between sections (64 / 120px).
+// Sections are separated by padding of the layout, not by margins of the modules.
+.l-section {
+  @include responsive(padding-top, map.get($space, 'section'));
+}
+
+// 96px on mobile: before "Sound. Vision." and before the Timeless banner (mockup 320)
+.l-section--loose {
+  padding-top: 96px;
+
+  @include mq(md) {
+    padding-top: map.get($space, 'section', 'md');
+  }
+}

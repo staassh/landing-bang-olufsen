@@ -1,0 +1,6 @@
+// Header lies over the hero image
+.l-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+}

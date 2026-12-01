@@ -1,0 +1,7 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+// Footer area with the contacts
+.l-footer {
+  @include responsive(padding-block, map.get($space, 'section'));
+}

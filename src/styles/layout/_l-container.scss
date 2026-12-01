@@ -1,0 +1,7 @@
+// Content box: grid margins as padding, content limited to 1020px (centred above 1260px)
+.l-container {
+  width: 100%;
+  max-width: calc(var(--content-max-width) + 2 * var(--grid-margin));
+  margin-inline: auto;
+  padding-inline: var(--grid-margin);
+}
