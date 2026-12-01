@@ -27,7 +27,7 @@ address {
   outline-offset: 3px;
 }
 
-@media (prefers-reduced-motion: reduce) {
+@include reduced-motion {
   html {
     scroll-behavior: auto;
   }

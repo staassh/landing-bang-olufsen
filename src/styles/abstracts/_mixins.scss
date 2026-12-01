@@ -14,6 +14,13 @@
   }
 }
 
+// Users who asked the OS to reduce motion
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
 // Responsive text style from $text-styles
 @mixin text-style($name) {
   $style: map.get($text-styles, $name);
