@@ -1,0 +1,44 @@
+//- Responsive <picture>: AVIF + WebP + JPEG fallback, srcset/sizes, width/height.
+//- Art direction: every variant except the last one gets its own <source media>.
+//- variants: [{ name, set, media, sizes }] — name is the file prefix, set is a key of imageSets.
+mixin picture(variants, alt, options = {})
+  -
+    const { lazy = true, priority = false } = options;
+    const srcset = (v, ext) => imageSets[v.set].w.map((w) => `assets/images/${v.name}-${w}.${ext} ${w}w`).join(', ');
+    const fallback = variants[variants.length - 1];
+    const fallbackSet = imageSets[fallback.set];
+    const fallbackWidth = fallbackSet.w[Math.min(1, fallbackSet.w.length - 1)];
+  picture
+    each v in variants
+      - const [width, height] = imageSets[v.set].size;
+      if v.media
+        source(
+          type="image/avif"
+          media=v.media
+          srcset=srcset(v, "avif")
+          sizes=v.sizes
+          width=width
+          height=height
+        )
+        source(
+          type="image/webp"
+          media=v.media
+          srcset=srcset(v, "webp")
+          sizes=v.sizes
+          width=width
+          height=height
+        )
+      else
+        source(type="image/avif" srcset=srcset(v, "avif") sizes=v.sizes)
+        source(type="image/webp" srcset=srcset(v, "webp") sizes=v.sizes)
+    img(
+      src=`assets/images/${fallback.name}-${fallbackWidth}.jpg`
+      srcset=srcset(fallback, "jpg")
+      sizes=fallback.sizes
+      alt=alt
+      width=fallbackSet.size[0]
+      height=fallbackSet.size[1]
+      loading=lazy && !priority ? "lazy" : false
+      fetchpriority=priority ? "high" : false
+      decoding="async"
+    )&attributes(attributes)
