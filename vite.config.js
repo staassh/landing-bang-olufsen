@@ -19,6 +19,9 @@ export default defineConfig(({ command }) => ({
     }),
     pug({
       root: './src',
+      // Mixins are compiled before Pug reaches `doctype html` in the layout, so the HTML mode is
+      // set explicitly: void elements without "/>" and boolean attributes without a value
+      options: { doctype: 'html' },
     }),
   ],
   build: {
