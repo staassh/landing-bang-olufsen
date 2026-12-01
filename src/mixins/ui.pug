@@ -15,6 +15,28 @@ mixin section-title(text)
     else
       = text
 
+//- field: visually hidden label + input/textarea
+mixin field(id, label, type, extra = {})
+  .field&attributes(attributes)
+    label.field__label(for=id)= label
+    if type === "textarea"
+      textarea.field__control.field__control--textarea(
+        id=id
+        name=extra.name
+        placeholder=label
+        rows="5"
+        required
+      )
+    else
+      input.field__control(
+        id=id
+        type=type
+        name=extra.name
+        autocomplete=extra.autocomplete
+        placeholder=label
+        required
+      )
+
 //- product-card: card of the "Recommended" section
 mixin product-card(product)
   article.product-card&attributes(attributes)

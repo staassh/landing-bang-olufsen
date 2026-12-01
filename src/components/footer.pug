@@ -1,0 +1,26 @@
+footer#contacts.l-footer.contacts(aria-labelledby="contacts-title")
+  .l-container.l-grid
+    +section-title("Contact us")#contacts-title.contacts__title
+    form.contact-form.contacts__form(action="#contacts" method="get")
+      +field("contact-name", "Name", "text", { name: "name", autocomplete: "name" }).contact-form__field
+      +field("contact-email", "Email", "email", { name: "email", autocomplete: "email" }).contact-form__field
+      +field("contact-message", "Message", "textarea", { name: "message" }).contact-form__field.contact-form__field--message
+      +button("Send").contact-form__submit(type="submit")
+    address.contact-list.contacts__list
+      .contact-list__group
+        span.contact-list__label Phone
+        a.contact-list__value(href=`tel:${site.phoneHref}`)= site.phone
+      .contact-list__group
+        span.contact-list__label Email
+        a.contact-list__value(href=`mailto:${site.email}`)= site.email
+      .contact-list__group
+        span.contact-list__label Address
+        a.contact-list__value.contact-list__value--multiline(
+          href=site.mapUrl
+          target="_blank"
+          rel="noopener"
+        )
+          each line, index in site.address
+            if index > 0
+              br
+            = line
