@@ -37,9 +37,9 @@ mixin field(id, label, type, extra = {})
         required
       )
 
-//- product-card: card of the "Recommended" section
-mixin product-card(product)
-  article.product-card&attributes(attributes)
+//- product-card: card of the "Recommended" section (tag: 'article' or 'li' inside a list)
+mixin product-card(product, tag = "article")
+  #{tag}.product-card(class=product.modifier && `product-card--${product.modifier}`)&attributes(attributes)
     +picture(
       [
         {
