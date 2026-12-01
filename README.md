@@ -1,6 +1,6 @@
 # Лабораторна робота №10 — адаптивний лендінг Bang & Olufsen
 
-**Варіант 1: B&O — BEM + SMACSS.** Сторінка зверстана за макетом (сторінка `v2 B&O`) у трьох ширинах — 320, 744 і 1260 px — і коректно тягнеться від 320 до 1920 px і більше. JavaScript не використовується.
+**Варіант 1: B&O — BEM + SMACSS.** Сторінка зверстана за макетом (сторінка `v2 B&O`) у трьох ширинах — 320, 744 і 1260 px — і коректно тягнеться від 320 до 1920 px і більше. JavaScript не використовується: єдиний модуль `src/main.js` лише імпортує SCSS, щоб Vite зібрав і підключив CSS (у `dist` це порожній бандл без коду — так дозволяє методичка).
 
 - Макет: [Figma — BOSE New Version, сторінка v2 B&O](https://www.figma.com/design/xIVUXiPZ3hdpEFiIC0qbTL/BOSE-New-Version?node-id=6817-211)
 - Демо: <https://staassh.github.io/landing-bang-olufsen/>
@@ -11,15 +11,15 @@ Vite + Vituum + Pug, Dart Sass (SCSS), PostCSS (Autoprefixer + `.browserslistrc`
 
 ## Команди
 
-| Команда           | Що робить                                                         |
-| ----------------- | ----------------------------------------------------------------- |
-| `npm install`     | встановлює залежності (і pre-commit хук Husky)                    |
-| `npm run dev`     | dev-сервер Vite з гарячим перезавантаженням                       |
-| `npm run build`   | продакшн-збірка в `dist/` (мініфікований HTML/CSS, без JS-бандлу) |
-| `npm run preview` | локальний перегляд зібраного `dist/`                              |
-| `npm run images`  | Sharp: `src/assets/images/raw` → AVIF + WebP + JPEG кількох ширин |
-| `npm run lint`    | Stylelint для `src/**/*.scss` + `prettier --check .`              |
-| `npm run format`  | Prettier `--write` для всього проєкту                             |
+| Команда           | Що робить                                                                      |
+| ----------------- | ------------------------------------------------------------------------------ |
+| `npm install`     | встановлює залежності (і pre-commit хук Husky)                                 |
+| `npm run dev`     | dev-сервер Vite з гарячим перезавантаженням                                    |
+| `npm run build`   | продакшн-збірка в `dist/` (мініфікований CSS; бандл Vite лише підключає стилі) |
+| `npm run preview` | локальний перегляд зібраного `dist/`                                           |
+| `npm run images`  | Sharp: `src/assets/images/raw` → AVIF + WebP + JPEG кількох ширин              |
+| `npm run lint`    | Stylelint для `src/**/*.scss` + `prettier --check .`                           |
+| `npm run format`  | Prettier `--write` для всього проєкту                                          |
 
 Pre-commit хук запускає `lint-staged`: Stylelint `--fix` і Prettier для змінених файлів, тож коміт із помилками лінтера блокується.
 
@@ -27,6 +27,7 @@ Pre-commit хук запускає `lint-staged`: Stylelint `--fix` і Prettier 
 
 ```
 src/
+├── main.js                  # точка входу Vite: лише import './styles/main.scss'
 ├── pages/index.pug          # сторінка: extends layout + include секцій
 ├── layouts/default.pug      # html, head, header, menu, main, footer
 ├── includes/                # head (meta, preload шрифту, стилі), вектор логотипа

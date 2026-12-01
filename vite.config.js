@@ -23,5 +23,7 @@ export default defineConfig(({ command }) => ({
   build: {
     outDir: 'dist',
     emptyOutDir: true,
+    // The bundle only connects styles: no module preload polyfill code in dist
+    modulePreload: { polyfill: false },
   },
 }));
