@@ -1,6 +1,0 @@
-@use '../abstracts' as *;
-
-// Text for screen readers only (labels of icon buttons and form fields)
-.visually-hidden {
-  @include visually-hidden;
-}

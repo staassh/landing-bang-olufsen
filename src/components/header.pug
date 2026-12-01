@@ -7,6 +7,5 @@ header#top.l-header.header
         span.phone__number(aria-hidden="true")= site.phoneShort
         +icon("phone").phone__icon
       //- Opens the menu without JavaScript: #menu becomes :target
-      a.burger.header__burger(href="#menu" aria-controls="menu")
-        span.visually-hidden Open menu
+      a.burger.header__burger(href="#menu" aria-controls="menu" aria-label="Open menu")
         +icon("burger").burger__icon
