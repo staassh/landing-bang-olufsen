@@ -159,6 +159,6 @@ src/styles/
 
 ## Публікація
 
-GitHub Actions (`.github/workflows/deploy.yml`): `npm install` → `npm run images` → `npm run build` → GitHub Pages. У `vite.config.js` для збірки задано `base: '/landing-bang-olufsen/'`. `npm install` замість `npm ci` — щоб на Ubuntu коректно ставилися бінарники Sharp.
+GitHub Actions (`.github/workflows/deploy.yml`): `npm install` → `npm run images` → `npm run build` → GitHub Pages. У `vite.config.js` для збірки задано відносний `base: './'`: усі шляхи в `dist` відносні, тож той самий білд працює і на GitHub Pages (`/landing-bang-olufsen/`), і в `npm run preview`, і в локальному статичному сервері. `npm install` замість `npm ci` — щоб на Ubuntu коректно ставилися бінарники Sharp.
 
 Відповіді на контрольні запитання — у [CONTROL_QUESTIONS.md](CONTROL_QUESTIONS.md).

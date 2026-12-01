@@ -3,8 +3,9 @@ import vituum from 'vituum';
 import pug from '@vituum/vite-plugin-pug';
 
 export default defineConfig(({ command }) => ({
-  // GitHub Pages serves the site from /landing-bang-olufsen/
-  base: command === 'build' ? '/landing-bang-olufsen/' : '/',
+  // Relative base for the build: the same dist works on GitHub Pages (/landing-bang-olufsen/),
+  // in npm run preview and in a local static server (Live Server / Live Preview)
+  base: command === 'build' ? './' : '/',
   publicDir: 'public',
   plugins: [
     vituum({
