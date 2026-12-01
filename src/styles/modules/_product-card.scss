@@ -1,0 +1,38 @@
+@use '../abstracts' as *;
+
+// Product card: square photo, name, description, price
+.product-card {
+  &__image {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background-color: c('surface');
+    border-radius: $radius-image;
+  }
+
+  &__title {
+    margin-top: 24px;
+    font-size: rem(18);
+    font-weight: $font-weight-bold;
+    line-height: 25px;
+    text-transform: uppercase;
+  }
+
+  &__text {
+    margin-top: 8px;
+
+    @include text-body;
+
+    // In the 1260 frame the description keeps the 280px text box of the mobile card
+    @include mq(lg) {
+      max-width: 280px;
+    }
+  }
+
+  &__price {
+    margin-top: 12px;
+    font-size: rem(16);
+    font-weight: $font-weight-bold;
+    line-height: 22px;
+  }
+}

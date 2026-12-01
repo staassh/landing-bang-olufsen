@@ -1,0 +1,35 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+// Contacts: form (6 columns on desktop) + contact list (columns 8–12)
+.contacts {
+  &__title {
+    grid-column: 1 / -1;
+
+    @include responsive(margin-bottom, map.get($space, 'title'));
+  }
+
+  &__form {
+    grid-column: 1 / -1;
+
+    @include mq(lg) {
+      grid-column: 1 / span 6;
+    }
+  }
+
+  &__list {
+    grid-column: 1 / -1;
+    align-self: start;
+    margin-top: 48px;
+
+    @include mq(md) {
+      margin-top: 80px;
+    }
+
+    @include mq(lg) {
+      grid-row: 2;
+      grid-column: 8 / span 5;
+      margin-top: 0;
+    }
+  }
+}

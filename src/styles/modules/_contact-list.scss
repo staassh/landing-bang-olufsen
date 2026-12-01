@@ -1,0 +1,35 @@
+@use '../abstracts' as *;
+
+// Phone / email / address with small grey labels
+.contact-list {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+
+  &__group {
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+  }
+
+  &__label {
+    color: c('muted');
+
+    @include text-small;
+  }
+
+  &__value {
+    font-size: rem(16);
+    letter-spacing: $letter-spacing-text;
+    color: c('text');
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__value--multiline {
+    line-height: 23px;
+  }
+}

@@ -1,0 +1,26 @@
+//- Hero: full-width image with art direction (Image logic: FILL HEIGHT on mobile/tablet, FILL WIDTH on desktop)
+section.hero(aria-labelledby="hero-title")
+  +picture(
+    [
+      {
+        name: "hero-desktop",
+        set: "hero-desktop",
+        media: "(min-width: 1260px)",
+        sizes: "100vw",
+      },
+      {
+        name: "hero-tablet",
+        set: "hero-tablet",
+        media: "(min-width: 744px)",
+        sizes: "100vw",
+      },
+      { name: "hero-mobile", set: "hero-mobile", sizes: "100vw" },
+    ],
+    "Bang & Olufsen Beosound Balance speaker on a marble stand in a sunlit room",
+    { priority: true },
+  ).hero__image
+  .l-container.hero__content
+    h1#hero-title.hero__title
+      | Your senses.
+      br
+      | Set free.

@@ -1,0 +1,10 @@
+section#categories.l-section.l-section--loose.categories(aria-labelledby="categories-title")
+  .l-container
+    +section-title#categories-title.categories__title
+      | Sound. Vision.
+      br
+      | It’s your pick.
+    each category in categories
+      +category(category).categories__item
+    .l-grid
+      +button("View all", "#categories").categories__button

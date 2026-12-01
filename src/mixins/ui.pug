@@ -1,0 +1,63 @@
+//- Small reusable BEM blocks. Outer spacing and placement come from the parent via mixes (&attributes).
+
+//- button: <a> when href is given, otherwise <button>
+mixin button(label, href)
+  if href
+    a.button(href=href)&attributes(attributes)= label
+  else
+    button.button&attributes(attributes)= label
+
+//- section-title: h2 of every section
+mixin section-title(text)
+  h2.section-title&attributes(attributes)
+    if block
+      block
+    else
+      = text
+
+//- product-card: card of the "Recommended" section
+mixin product-card(product)
+  article.product-card&attributes(attributes)
+    +picture(
+      [
+        {
+          name: `product-${product.slug}`,
+          set: "product",
+          media: "(min-width: 744px)",
+          sizes: "(min-width: 1260px) 324px, calc(100vw - 144px)",
+        },
+        {
+          name: `product-${product.slug}-mobile`,
+          set: "product-mobile",
+          sizes: "calc(100vw - 40px)",
+        },
+      ],
+      product.alt,
+    ).product-card__image
+    h3.product-card__title= product.name
+    p.product-card__text= product.description
+    p.product-card__price= product.price
+
+//- category: one row of the "Sound. Vision." gallery — two photos and a caption
+mixin category(category)
+  article.category&attributes(attributes)
+    ul.l-grid.category__media
+      each item in category.items
+        li.category__item
+          +picture(
+            [
+              {
+                name: `category-${item.slug}`,
+                set: "category",
+                media: "(min-width: 744px)",
+                sizes: "(min-width: 1260px) 498px, calc(50vw - 84px)",
+              },
+              {
+                name: `category-${item.slug}-mobile`,
+                set: "category-mobile",
+                sizes: "calc(50vw - 30px)",
+              },
+            ],
+            item.alt,
+          ).category__image
+    h3.category__title= category.title

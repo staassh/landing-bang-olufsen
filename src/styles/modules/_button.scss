@@ -1,0 +1,31 @@
+@use '../abstracts' as *;
+
+// Primary button (Buttons & inputs frame): default / hover / pressed
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: $button-height;
+  padding-inline: 24px;
+  font-size: rem(16);
+  font-weight: $font-weight-bold;
+  line-height: 22px;
+  color: c('white');
+  text-decoration: none;
+  background-color: c('accent');
+  border: 0;
+  border-radius: $radius-control;
+  transition: background-color $transition;
+
+  &:hover {
+    background-color: c('ink');
+  }
+
+  &:active {
+    background-color: c('ink-pressed');
+  }
+
+  &:focus-visible {
+    outline-color: c('ink');
+  }
+}

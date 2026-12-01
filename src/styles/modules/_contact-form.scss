@@ -1,0 +1,10 @@
+// Contact form: fields with 16px gaps, the button 32px below the message
+.contact-form {
+  display: grid;
+  gap: 16px;
+
+  &__submit {
+    width: 100%;
+    margin-top: 16px;
+  }
+}

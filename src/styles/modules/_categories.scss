@@ -1,0 +1,29 @@
+@use '../abstracts' as *;
+
+// "Sound. Vision. It's your pick." gallery
+.categories {
+  // 57px: the two-line title and the captions use line-heights of 49 / 33px in the mockup
+  &__title {
+    margin-bottom: 48px;
+
+    @include mq(md) {
+      margin-bottom: 57px;
+    }
+  }
+
+  &__item {
+    margin-bottom: 40px;
+
+    @include mq(md) {
+      margin-bottom: 57px;
+    }
+  }
+
+  &__button {
+    grid-column: 1 / -1;
+
+    @include mq(lg) {
+      grid-column: span 4;
+    }
+  }
+}

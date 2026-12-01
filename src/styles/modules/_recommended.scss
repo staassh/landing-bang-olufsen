@@ -1,0 +1,25 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+// "Recommended": 1 card per row on mobile/tablet, 3 × 4 columns on desktop
+.recommended {
+  &__title {
+    @include responsive(margin-bottom, map.get($space, 'title'));
+  }
+
+  &__list {
+    row-gap: 40px;
+
+    @include mq(md) {
+      row-gap: 56px;
+    }
+  }
+
+  &__item {
+    grid-column: 1 / -1;
+
+    @include mq(lg) {
+      grid-column: span 4;
+    }
+  }
+}
